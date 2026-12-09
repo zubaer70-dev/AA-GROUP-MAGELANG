@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atur Toko Online | Panel Pemilik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+
+  <!-- Login PIN Modal -->
+  <div id="authModal" class="fixed inset-0 z-50 bg-slate-950/95 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm p-6 shadow-2xl space-y-4">
+      <h2 class="text-lg font-bold text-white">Panel Admin Toko Online</h2>
+      <p class="text-xs text-slate-400">Masukkan PIN Admin untuk mengatur tampilan, produk, dan pesanan.</p>
+      <form id="authForm" class="space-y-3">
+        <input id="pinInput" type="password" inputmode="numeric" required placeholder="PIN Admin (default: 1234)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        <p id="authErr" class="hidden text-xs text-rose-400"></p>
+        <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-semibold py-2 rounded-lg text-sm">Masuk Panel Toko</button>
+      </form>
+      <a href="/" class="block text-center text-xs text-slate-400 hover:text-white underline">Kembali ke Halaman Toko</a>
+    </div>
+  </div>
+
+  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold text-xs">TOKO ADMIN</span>
+        <h1 class="font-bold text-white text-sm sm:text-base">Pengaturan Web Toko Online</h1>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <a href="/" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-medium">Lihat Web Toko</a>
+        <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-700 text-slate-200">Kunci</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Pengaturan Tampilan & Kontak Toko -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <h2 class="font-bold text-white text-sm">1. Identitas, WhatsApp &amp; Teks Banner Toko</h2>
+      <form id="settingsForm" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">Nama Toko</label>
+          <input id="setStoreName" type="text" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Subjudul Logo</label>
+          <input id="setTagline" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Nomor WhatsApp Order (628...)</label>
+          <input id="setWa" type="text" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Jam Operasional</label>
+          <input id="setHours" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-slate-400 mb-1">Teks Promo Atas</label>
+          <input id="setAnnouncement" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-slate-400 mb-1">Judul Utama Banner</label>
+          <input id="setHeroTitle" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-slate-400 mb-1">Deskripsi Banner</label>
+          <textarea id="setHeroSubtitle" rows="2" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white"></textarea>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-slate-400 mb-1">Alamat Toko</label>
+          <input id="setAddress" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-slate-400 mb-1">Deskripsi Footer Toko</label>
+          <input id="setFooterDesc" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-slate-400 mb-1">Gambar Banner Utama (URL atau Upload)</label>
+          <div class="flex gap-2">
+            <input id="setHeroImage" type="text" class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+            <input id="heroImgFile" type="file" accept=".jpg,.jpeg,.png,.webp" class="hidden" onchange="uploadImgToInput(event, 'setHeroImage')" />
+            <button type="button" onclick="document.getElementById('heroImgFile').click()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200">Upload Foto</button>
+          </div>
+        </div>
+        <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+          <div class="flex items-center gap-2">
+            <input id="newAdminPin" type="password" inputmode="numeric" placeholder="PIN Admin baru (min 4)" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-white w-44" />
+            <button type="button" onclick="changeAdminPin()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-medium">Ubah PIN</button>
+          </div>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold">Simpan Pengaturan Toko</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Kelola Produk -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-white text-sm">2. Kelola Produk Toko Online</h2>
+        <button onclick="openProdModal()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">+ Tambah Produk</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400 uppercase">
+              <th class="py-2 px-2">Produk</th>
+              <th class="py-2 px-2">Kategori</th>
+              <th class="py-2 px-2">Harga Jual</th>
+              <th class="py-2 px-2">Stok</th>
+              <th class="py-2 px-2 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="prodTableBody" class="divide-y divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pesanan Masuk -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+      <h2 class="font-bold text-white text-sm">3. Pesanan Masuk dari Pembeli</h2>
+      <div id="ordersBox" class="space-y-2 text-xs"></div>
+    </section>
+  </main>
+
+  <!-- Modal Produk -->
+  <div id="prodModal" class="hidden fixed inset-0 z-40 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-md p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="prodModalTitle" class="font-bold text-white text-sm">Tambah Produk</h3>
+        <button onclick="closeProdModal()" class="text-slate-400 hover:text-white">&times;</button>
+      </div>
+      <form id="prodForm" class="space-y-2.5 text-xs">
+        <input type="hidden" id="prodId" />
+        <input id="prodName" type="text" required placeholder="Nama Produk *" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-white" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="prodCat" type="text" placeholder="Kategori (mis: Dapur & Masak)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-white" />
+          <input id="prodBadge" type="text" placeholder="Badge (Terlaris/Promo)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-white" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="prodPrice" type="number" min="0" required placeholder="Harga Jual" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-white" />
+          <input id="prodOrigPrice" type="number" min="0" placeholder="Harga Coret" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-white" />
+          <input id="prodStock" type="number" min="0" value="10" placeholder="Stok" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-white" />
+        </div>
+        <div class="flex gap-2">
+          <input id="prodImg" type="text" placeholder="Link Foto Produk (URL)" class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-white" />
+          <input id="prodImgFile" type="file" accept=".jpg,.jpeg,.png,.webp" class="hidden" onchange="uploadImgToInput(event, 'prodImg')" />
+          <button type="button" onclick="document.getElementById('prodImgFile').click()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200">Upload</button>
+        </div>
+        <textarea id="prodDesc" rows="2" placeholder="Deskripsi produk..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-white"></textarea>
+        <input id="prodSpecs" type="text" placeholder="Spesifikasi singkat..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-white" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeProdModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300">Batal</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let adminPin = localStorage.getItem('toko_admin_pin') || '';
+    const formatRp = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n || 0);
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', 'X-Toko-Pin': adminPin, ...(opts.headers || {}) },
+      });
+      if (res.status === 401) {
+        document.getElementById('authModal').classList.remove('hidden');
+        throw new Error('Unauthorized');
+      }
+      return res.json();
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('pinInput').value.trim();
+      const r = await fetch('/api/admin/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin }) });
+      if (!r.ok) {
+        document.getElementById('authErr').textContent = 'PIN Admin salah.';
+        document.getElementById('authErr').classList.remove('hidden');
+        return;
+      }
+      adminPin = pin;
+      localStorage.setItem('toko_admin_pin', pin);
+      document.getElementById('authModal').classList.add('hidden');
+      loadAll();
+    });
+
+    function logout() {
+      localStorage.removeItem('toko_admin_pin');
+      adminPin = '';
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    async function loadAll() {
+      const s = await api('/api/admin/settings');
+      document.getElementById('setStoreName').value = s.store_name || '';
+      document.getElementById('setTagline').value = s.tagline || '';
+      document.getElementById('setWa').value = s.whatsapp_phone || '';
+      document.getElementById('setHours').value = s.hours || '';
+      document.getElementById('setAnnouncement').value = s.announcement || '';
+      document.getElementById('setHeroTitle').value = s.hero_title || '';
+      document.getElementById('setHeroSubtitle').value = s.hero_subtitle || '';
+      document.getElementById('setAddress').value = s.address || '';
+      document.getElementById('setFooterDesc').value = s.footer_desc || '';
+      document.getElementById('setHeroImage').value = s.hero_image || '';
+
+      const { products } = await api('/api/admin/products');
+      document.getElementById('prodTableBody').innerHTML = products.map((p) => `
+        <tr>
+          <td class="py-2 px-2 font-medium text-white">${esc(p.name)}</td>
+          <td class="py-2 px-2 text-slate-300">${esc(p.category)}</td>
+          <td class="py-2 px-2 text-emerald-400">${formatRp(p.price)}</td>
+          <td class="py-2 px-2 text-slate-300">${p.stock} ${esc(p.unit)}</td>
+          <td class="py-2 px-2 text-right space-x-1">
+            <button onclick='editProd(${JSON.stringify(p)})' class="px-2 py-1 rounded bg-slate-800 hover:bg-indigo-600 text-slate-200">Edit</button>
+            <button onclick="delProd(${p.id})" class="px-2 py-1 rounded bg-slate-800 hover:bg-rose-700 text-rose-400">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+
+      const { orders } = await api('/api/admin/orders');
+      const oBox = document.getElementById('ordersBox');
+      oBox.innerHTML = orders.length ? orders.map((o) => `
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-wrap justify-between gap-2">
+          <div>
+            <p class="font-bold text-amber-400">${esc(o.order_no)} • ${esc(o.customer_name)} (${esc(o.status)})</p>
+            <p class="text-slate-400">${esc(o.customer_address)} • ${esc(o.payment_method)} • Total: <strong class="text-emerald-400">${formatRp(o.total)}</strong></p>
+          </div>
+          <div class="flex gap-1.5 items-center">
+            <button onclick="setOrderStatus(${o.id}, 'Diproses')" class="px-2 py-1 rounded bg-indigo-700 text-white">Diproses</button>
+            <button onclick="setOrderStatus(${o.id}, 'Selesai')" class="px-2 py-1 rounded bg-emerald-700 text-white">Selesai</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-slate-500">Belum ada pesanan masuk.</p>';
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await api('/api/admin/settings', {
+        method: 'POST',
+        body: JSON.stringify({
+          store_name: document.getElementById('setStoreName').value,
+          tagline: document.getElementById('setTagline').value,
+          whatsapp_phone: document.getElementById('setWa').value,
+          hours: document.getElementById('setHours').value,
+          announcement: document.getElementById('setAnnouncement').value,
+          hero_title: document.getElementById('setHeroTitle').value,
+          hero_subtitle: document.getElementById('setHeroSubtitle').value,
+          hero_image: document.getElementById('setHeroImage').value,
+          footer_desc: document.getElementById('setFooterDesc').value,
+          address: document.getElementById('setAddress').value,
+        }),
+      });
+      alert('Pengaturan toko disimpan!');
+    });
+
+    function openProdModal() {
+      document.getElementById('prodModalTitle').textContent = 'Tambah Produk';
+      document.getElementById('prodForm').reset();
+      document.getElementById('prodId').value = '';
+      document.getElementById('prodModal').classList.remove('hidden');
+    }
+    function editProd(p) {
+      document.getElementById('prodModalTitle').textContent = 'Edit Produk';
+      document.getElementById('prodId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodCat').value = p.category;
+      document.getElementById('prodBadge').value = p.badge || '';
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodOrigPrice').value = p.original_price || 0;
+      document.getElementById('prodStock').value = p.stock;
+      document.getElementById('prodImg').value = p.image_url || '';
+      document.getElementById('prodDesc').value = p.description || '';
+      document.getElementById('prodSpecs').value = p.specs || '';
+      document.getElementById('prodModal').classList.remove('hidden');
+    }
+    function closeProdModal() { document.getElementById('prodModal').classList.add('hidden'); }
+
+    document.getElementById('prodForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('prodId').value;
+      const payload = {
+        name: document.getElementById('prodName').value,
+        category: document.getElementById('prodCat').value || 'Umum',
+        badge: document.getElementById('prodBadge').value,
+        price: parseFloat(document.getElementById('prodPrice').value || '0'),
+        original_price: parseFloat(document.getElementById('prodOrigPrice').value || '0'),
+        stock: parseInt(document.getElementById('prodStock').value || '10', 10),
+        image_url: document.getElementById('prodImg').value,
+        description: document.getElementById('prodDesc').value,
+        specs: document.getElementById('prodSpecs').value,
+      };
+      if (id) await api(`/api/admin/products/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+      else await api('/api/admin/products', { method: 'POST', body: JSON.stringify(payload) });
+      closeProdModal();
+      loadAll();
+    });
+
+    async function delProd(id) {
+      if (!confirm('Hapus produk ini?')) return;
+      await api(`/api/admin/products/${id}`, { method: 'DELETE' });
+      loadAll();
+    }
+
+    async function setOrderStatus(id, status) {
+      await api(`/api/admin/orders/${id}/status`, { method: 'POST', body: JSON.stringify({ status }) });
+      loadAll();
+    }
+
+    async function uploadImgToInput(event, targetInputId) {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/admin/upload-image', {
+        method: 'POST',
+        headers: { 'X-Toko-Pin': adminPin },
+        body: fd,
+      });
+      const data = await res.json();
+      if (!res.ok) { alert(data.detail || 'Gagal upload gambar.'); return; }
+      document.getElementById(targetInputId).value = data.url;
+      alert('Foto berhasil diupload!');
+    }
+
+    async function changeAdminPin() {
+      const p = document.getElementById('newAdminPin').value.trim();
+      if (p.length < 4) { alert('PIN baru minimal 4 karakter.'); return; }
+      const res = await fetch('/api/admin/change-pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Toko-Pin': adminPin },
+        body: JSON.stringify({ pin: p }),
+      });
+      if (!res.ok) { alert('Gagal mengubah PIN.'); return; }
+      adminPin = p;
+      localStorage.setItem('toko_admin_pin', p);
+      document.getElementById('newAdminPin').value = '';
+      alert('PIN Admin berhasil diubah!');
+    }
+
+    if (adminPin) {
+      fetch('/api/admin/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: adminPin }) })
+        .then((r) => { if (r.ok) { document.getElementById('authModal').classList.add('hidden'); loadAll(); } });
+    }
+  </script>
+</body>
+</html>

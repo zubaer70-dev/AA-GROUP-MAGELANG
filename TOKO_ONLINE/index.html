@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Griyahome Living | Perabotan &amp; Perlengkapan Rumah Tangga Modern</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Warna Kustom Brand -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        terracotta: {
+                            50: '#fdf6f3',
+                            100: '#fbeae3',
+                            500: '#d96b43',
+                            600: '#c25630',
+                            700: '#a14323',
+                        },
+                        sage: {
+                            50: '#f4f7f4',
+                            100: '#e3ebe3',
+                            500: '#5f7d65',
+                            600: '#4b6450',
+                            700: '#3d5141',
+                        },
+                        cream: {
+                            50: '#fcfbf9',
+                            100: '#f7f4ef',
+                            200: '#ede7dc',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f4ef;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6cfc2;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c25630;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-stone-800 antialiased selection:bg-terracotta-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-sage-700 text-cream-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <p><i class="fa-solid fa-truck-fast mr-1.5 text-terracotta-100"></i> Gratis Ongkir Pulau Jawa untuk pembelian min. Rp 350.000 &bull; Melayani Eceran &amp; Grosir</p>
+    </div>
+
+    <!-- Header & Navigasi Sticky -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-terracotta-600 text-white flex items-center justify-center shadow-md group-hover:bg-terracotta-700 transition">
+                        <i class="fa-solid fa-house-chimney-window text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-stone-900 block leading-none">Griyahome</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-sage-600">Living &amp; Kitchen</span>
+                    </div>
+                </a>
+
+                <!-- Search Bar Desktop & Tablet -->
+                <div class="hidden md:flex flex-1 max-w-xl mx-6">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-400"></i>
+                        <input
+                            type="text"
+                            id="searchInputDesktop"
+                            placeholder="Cari wajan granit, rak dapur, dispenser sabun..."
+                            class="w-full pl-11 pr-10 py-2.5 bg-cream-100 border border-cream-200 rounded-full text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:bg-white transition"
+                        >
+                        <button id="clearSearchDesktop" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600" aria-label="Hapus pencarian">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="#katalog" class="hidden lg:inline-flex text-sm font-medium text-stone-600 hover:text-terracotta-600 px-3 py-2 transition">
+                        Katalog
+                    </a>
+                    <a href="#keunggulan" class="hidden lg:inline-flex text-sm font-medium text-stone-600 hover:text-terracotta-600 px-3 py-2 transition">
+                        Tentang Kami
+                    </a>
+                    <a href="#kontak" class="hidden lg:inline-flex text-sm font-medium text-stone-600 hover:text-terracotta-600 px-3 py-2 transition">
+                        Lokasi Toko
+                    </a>
+
+                    <!-- Tombol Keranjang -->
+                    <button
+                        onclick="toggleCart(true)"
+                        class="relative inline-flex items-center gap-2 bg-cream-100 hover:bg-terracotta-50 text-stone-800 hover:text-terracotta-700 border border-cream-200 px-3.5 py-2.5 rounded-full font-medium text-sm transition shadow-sm"
+                        aria-label="Buka Keranjang Belanja"
+                    >
+                        <i class="fa-solid fa-bag-shopping text-terracotta-600 text-base"></i>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="cartBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold text-white bg-terracotta-600 rounded-full">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar Mobile -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                    <input
+                        type="text"
+                        id="searchInputMobile"
+                        placeholder="Cari perlengkapan rumah tangga..."
+                        class="w-full pl-10 pr-9 py-2 bg-cream-100 border border-cream-200 rounded-full text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:bg-white transition"
+                    >
+                    <button id="clearSearchMobile" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600" aria-label="Hapus pencarian">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden bg-cream-100 border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Hero Text -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
+                        Koleksi Terbaru 2026 &bull; Diskon hingga 30%
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-stone-900 leading-[1.15] tracking-tight">
+                        Hangatkan Rumah dengan Perabot <span class="text-terracotta-600">Estetik &amp; Fungsional</span>
+                    </h1>
+
+                    <p class="text-stone-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Temukan kurasi peralatan masak anti-lengket, organizer rapi, hingga dekorasi ruang tamu berkualitas premium dengan harga ramah di kantong.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-base shadow-lg shadow-terracotta-600/20 transition transform hover:-translate-y-0.5">
+                            <span>Belanja Sekarang</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                        <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-cream-50 text-stone-800 border border-stone-200 font-semibold text-base transition">
+                            <i class="fa-brands fa-whatsapp text-green-600 text-lg"></i>
+                            <span>Tanya Grosir / Reseller</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Trust Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-cream-200 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-bold text-xl sm:text-2xl text-stone-900">100%</p>
+                            <p class="text-xs text-stone-500">Food Grade &amp; Aman</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-xl sm:text-2xl text-stone-900">4.9/5</p>
+                            <p class="text-xs text-stone-500">Ulasan Pelanggan</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-xl sm:text-2xl text-stone-900">24 Jam</p>
+                            <p class="text-xs text-stone-500">Garansi Pecah Kirim</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-stone-200">
+                        <img
+                            src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80"
+                            alt="Dapur Modern dengan Peralatan Rumah Tangga Griyahome"
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/800x600/e3ebe3/3d5141?text=Griyahome+Living+Collection'"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/40 via-transparent to-transparent"></div>
+
+                        <!-- Floating Promo Card -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-cream-200 flex items-center gap-3.5 max-w-xs">
+                            <div class="w-12 h-12 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0 font-bold text-lg">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-terracotta-600 uppercase">Paket Hemat Dapur</p>
+                                <p class="text-sm font-bold text-stone-900">Set Wajan Granit 3-in-1</p>
+                                <p class="text-xs text-stone-500">Mulai Rp 189.000</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog Produk Section -->
+    <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+
+        <!-- Header Katalog & Filter Kategori -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Katalog Pilihan</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-stone-900 mt-1">Perlengkapan Rumah Tangga</h2>
+            </div>
+
+            <!-- Filter Kategori Pills -->
+            <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button data-category="Semua" class="category-btn active shrink-0 px-4 py-2 rounded-full text-sm font-semibold bg-stone-900 text-white shadow-sm transition">
+                    Semua Produk
+                </button>
+                <button data-category="Dapur & Masak" class="category-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold bg-white text-stone-600 hover:bg-cream-200 border border-cream-200 transition">
+                    <i class="fa-solid fa-utensils mr-1.5 text-terracotta-500"></i>Dapur &amp; Masak
+                </button>
+                <button data-category="Penyimpanan & Organisasi" class="category-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold bg-white text-stone-600 hover:bg-cream-200 border border-cream-200 transition">
+                    <i class="fa-solid fa-boxes-stacked mr-1.5 text-sage-600"></i>Penyimpanan &amp; Organisasi
+                </button>
+                <button data-category="Ruang Tamu" class="category-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold bg-white text-stone-600 hover:bg-cream-200 border border-cream-200 transition">
+                    <i class="fa-solid fa-couch mr-1.5 text-amber-600"></i>Ruang Tamu
+                </button>
+                <button data-category="Kamar Mandi" class="category-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold bg-white text-stone-600 hover:bg-cream-200 border border-cream-200 transition">
+                    <i class="fa-solid fa-bath mr-1.5 text-sky-600"></i>Kamar Mandi
+                </button>
+            </div>
+        </div>
+
+        <!-- Info Hasil Pencarian / Filter -->
+        <div class="flex items-center justify-between text-sm text-stone-500 mb-6">
+            <p id="productCountText">Menampilkan 10 produk terbaik</p>
+            <div class="flex items-center gap-2">
+                <label for="sortSelect" class="hidden sm:inline text-stone-500">Urutkan:</label>
+                <select id="sortSelect" class="bg-white border border-cream-200 rounded-xl px-3 py-1.5 text-stone-700 font-medium focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    <option value="featured">Paling Sesuai</option>
+                    <option value="price-asc">Harga: Terendah</option>
+                    <option value="price-desc">Harga: Tertinggi</option>
+                    <option value="rating">Rating Tertinggi</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Grid Produk -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Kartu produk akan dirender otomatis oleh JavaScript -->
+        </div>
+
+        <!-- State Kosong Jika Pencarian Tidak Ditemukan -->
+        <div id="emptySearchState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-cream-200">
+            <div class="w-16 h-16 rounded-full bg-cream-100 text-stone-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-stone-900">Produk tidak ditemukan</h3>
+            <p class="text-stone-500 text-sm mt-1 max-w-md mx-auto">Coba gunakan kata kunci lain atau atur ulang filter kategori Anda.</p>
+            <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-full bg-terracotta-600 text-white text-sm font-semibold hover:bg-terracotta-700 transition">
+                Tampilkan Semua Produk
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Bagian Keunggulan Layanan -->
+    <section id="keunggulan" class="bg-sage-50 border-y border-sage-100 py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Mengapa Memilih Griyahome?</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-stone-900 mt-1">Kualitas Terjamin untuk Keluarga Anda</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <div class="bg-white p-7 rounded-3xl border border-sage-100 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-stone-900 mb-2">Garansi Produk &amp; Pecah Kirim</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Setiap barang melewati QC ketat sebelum dikirim. Jika terjadi kerusakan saat pengiriman, kami ganti baru 100% gratis dengan video unboxing.
+                    </p>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl border border-sage-100 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-box-archive"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-stone-900 mb-2">Pengiriman Aman &amp; Bubble Wrap Tebal</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Pengemasan ekstra aman menggunakan kardus double-wall dan bubble wrap berlapis untuk peralatan keramik, kaca, maupun elektronik dapur.
+                    </p>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl border border-sage-100 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-stone-900 mb-2">Melayani Harga Grosir &amp; Eceran</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Beli satuan untuk kebutuhan rumah tangga maupun pembelian partai besar untuk kafe, restoran, kado pernikahan, dan reseller dengan harga spesial.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak" class="bg-stone-900 text-stone-300 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-stone-800">
+
+                <!-- Kolom 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-terracotta-600 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-house-chimney-window"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">Griyahome Living</span>
+                    </div>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        Pusat perabotan &amp; perlengkapan rumah tangga modern yang menggabungkan estetika hangat, ketahanan material, dan harga terjangkau.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#kontak" class="w-9 h-9 rounded-full bg-stone-800 hover:bg-terracotta-600 text-white flex items-center justify-center transition" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#kontak" class="w-9 h-9 rounded-full bg-stone-800 hover:bg-terracotta-600 text-white flex items-center justify-center transition" aria-label="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="#kontak" class="w-9 h-9 rounded-full bg-stone-800 hover:bg-green-600 text-white flex items-center justify-center transition" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Kategori -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Kategori Produk</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
+                        <li><a href="#katalog" onclick="selectCategoryFromFooter('Dapur & Masak')" class="hover:text-terracotta-500 transition">Peralatan Dapur &amp; Masak</a></li>
+                        <li><a href="#katalog" onclick="selectCategoryFromFooter('Penyimpanan & Organisasi')" class="hover:text-terracotta-500 transition">Penyimpanan &amp; Organizer</a></li>
+                        <li><a href="#katalog" onclick="selectCategoryFromFooter('Ruang Tamu')" class="hover:text-terracotta-500 transition">Dekorasi Ruang Tamu</a></li>
+                        <li><a href="#katalog" onclick="selectCategoryFromFooter('Kamar Mandi')" class="hover:text-terracotta-500 transition">Perlengkapan Kamar Mandi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Jam Operasional -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Jam Operasional</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
+                        <li class="flex justify-between">
+                            <span>Senin - Jumat:</span>
+                            <span class="text-white font-medium">08.00 - 20.00 WIB</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sabtu - Minggu:</span>
+                            <span class="text-white font-medium">09.00 - 18.00 WIB</span>
+                        </li>
+                        <li class="pt-2 text-xs text-sage-500">
+                            <i class="fa-solid fa-circle-check mr-1"></i> Pesanan sebelum jam 15.00 dikirim di hari yang sama.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Lokasi & Kontak -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Lokasi Toko &amp; Kontak</h4>
+                    <ul class="space-y-3 text-sm text-stone-400">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-terracotta-500 mt-1"></i>
+                            <span>Jl. Mertoyudan Raya No. 88, Kec. Mertoyudan, Kab. Magelang, Jawa Tengah 56172</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-green-500"></i>
+                            <span>+62 812-3456-7890 (Admin Order)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-terracotta-500"></i>
+                            <span>halo@griyahomeliving.id</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+                <p>&copy; 2026 Griyahome Living Indonesia. Hak Cipta Dilindungi.</p>
+                <p>Dibuat untuk kenyamanan rumah tangga Indonesia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DETAIL SPESIFIKASI PRODUK -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-cream-200 transform transition-all max-h-[90vh] flex flex-col">
+
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-cream-200">
+                <span id="modalCategory" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sage-100 text-sage-700">Kategori</span>
+                <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition" aria-label="Tutup modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="rounded-2xl overflow-hidden bg-cream-100 aspect-square border border-cream-200">
+                    <img id="modalImage" src="" alt="Detail Produk" class="w-full h-full object-cover">
+                </div>
+
+                <div class="flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span id="modalBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-terracotta-100 text-terracotta-700">Terlaris</span>
+                            <span class="text-xs text-amber-500 font-semibold flex items-center gap-1">
+                                <i class="fa-solid fa-star"></i> <span id="modalRating">4.9</span>
+                            </span>
+                        </div>
+                        <h3 id="modalTitle" class="font-display font-bold text-xl text-stone-900 leading-snug">Nama Produk</h3>
+                        <p id="modalPrice" class="font-display font-extrabold text-2xl text-terracotta-600 mt-2">Rp 0</p>
+
+                        <p id="modalDesc" class="text-sm text-stone-600 mt-3 leading-relaxed">
+                            Deskripsi lengkap produk.
+                        </p>
+
+                        <div class="mt-4 pt-4 border-t border-cream-200">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">Spesifikasi Produk</h4>
+                            <ul id="modalSpecs" class="space-y-1.5 text-xs text-stone-700"></ul>
+                        </div>
+                    </div>
+
+                    <button id="modalAddToCartBtn" class="w-full py-3.5 px-5 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Tambah ke Keranjang</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE-OVER DRAWER KERANJANG & CHECKOUT WHATSAPP -->
+    <div id="cartDrawerOverlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-sm transition-opacity"></div>
+
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+
+        <!-- Drawer Header -->
+        <div class="px-6 py-4 bg-cream-50 border-b border-cream-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-terracotta-600 text-lg"></i>
+                <h2 class="font-display font-bold text-lg text-stone-900">Keranjang Belanja</h2>
+                <span id="drawerItemCount" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-cream-200 text-stone-700">0 item</span>
+            </div>
+            <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-white hover:bg-cream-200 border border-cream-200 text-stone-600 flex items-center justify-center transition" aria-label="Tutup keranjang">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+
+            <!-- State Keranjang Kosong -->
+            <div id="emptyCartMessage" class="text-center py-12">
+                <div class="w-16 h-16 rounded-full bg-cream-100 text-stone-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </div>
+                <p class="font-display font-bold text-stone-800">Keranjang Anda masih kosong</p>
+                <p class="text-xs text-stone-500 mt-1 mb-5">Yuk pilih perlengkapan rumah tangga favorit Anda!</p>
+                <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-full bg-terracotta-600 text-white text-xs font-semibold hover:bg-terracotta-700 transition">
+                    Lihat Katalog Produk
+                </button>
+            </div>
+
+            <!-- List Item Keranjang -->
+            <div id="cartItemsContainer" class="space-y-3.5 hidden"></div>
+
+            <!-- Form Checkout Singkat -->
+            <div id="checkoutFormSection" class="hidden pt-5 border-t border-cream-200 space-y-4">
+                <h3 class="font-display font-bold text-sm text-stone-900 flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-list text-sage-600"></i>
+                    Data Pengiriman Pemesan
+                </h3>
+
+                <div>
+                    <label for="customerName" class="block text-xs font-semibold text-stone-700 mb-1">Nama Lengkap *</label>
+                    <input type="text" id="customerName" placeholder="Contoh: Ibu Rina Wijaya" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:bg-white">
+                </div>
+
+                <div>
+                    <label for="customerAddress" class="block text-xs font-semibold text-stone-700 mb-1">Alamat Lengkap &amp; Kecamatan *</label>
+                    <textarea id="customerAddress" rows="2" placeholder="Contoh: Jl. Melati No. 12, Mertoyudan, Magelang" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:bg-white"></textarea>
+                </div>
+
+                <div>
+                    <label for="paymentMethod" class="block text-xs font-semibold text-stone-700 mb-1">Metode Pembayaran</label>
+                    <select id="paymentMethod" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:bg-white">
+                        <option value="Transfer Bank (BCA / Mandiri / BRI)">Transfer Bank (BCA / Mandiri / BRI)</option>
+                        <option value="QRIS (Semua E-Wallet & M-Banking)">QRIS (Semua E-Wallet &amp; M-Banking)</option>
+                        <option value="COD (Bayar di Tempat - Area Terjangkau)">COD (Bayar di Tempat - Area Terjangkau)</option>
+                    </select>
+                </div>
+
+                <div id="checkoutError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                    Mohon lengkapi Nama dan Alamat Pengiriman terlebih dahulu.
+                </div>
+
+                <div id="orderSuccessBox" class="hidden p-4 rounded-2xl bg-sage-50 border border-sage-200 text-sage-800 space-y-2">
+                    <div class="flex items-center gap-2 font-bold text-sm text-sage-700">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                        <span>Pesanan Berhasil Dicatat!</span>
+                    </div>
+                    <p class="text-xs leading-relaxed">
+                        Format pesanan telah disiapkan dan diteruskan ke WhatsApp Admin Griyahome. Terima kasih telah berbelanja!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div id="cartFooter" class="hidden p-6 bg-cream-50 border-t border-cream-200 space-y-3">
+            <div class="flex items-center justify-between text-sm text-stone-600">
+                <span>Subtotal Produk</span>
+                <span id="cartSubtotal" class="font-semibold text-stone-800">Rp 0</span>
+            </div>
+            <div class="flex items-center justify-between text-base font-display font-bold text-stone-900 pt-2 border-t border-cream-200">
+                <span>Total Estimasi</span>
+                <span id="cartTotal" class="text-xl text-terracotta-600">Rp 0</span>
+            </div>
+
+            <button onclick="processWhatsAppCheckout()" class="w-full py-3.5 px-5 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-green-600/20 transition">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Pesan via WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-stone-900 text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-green-400"></i>
+            <span id="toastMessage">Produk ditambahkan ke keranjang</span>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. DATA KATALOG PRODUK
+        const productsData = [
+            {
+                id: 1,
+                name: "Wajan Anti Lengket Granit 28cm + Tutup Kaca",
+                category: "Dapur & Masak",
+                price: 189000,
+                originalPrice: 245000,
+                stock: 20,
+                rating: 4.9,
+                reviews: 342,
+                badge: "Terlaris",
+                image: "https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?auto=format&fit=crop&w=700&q=80",
+                description: "Wajan penggorengan lapisan batu granit Jerman PFOA-Free. Memasak lebih sehat dengan sedikit minyak, panas merata, dan mudah dibersihkan.",
+                specs: [
+                    "Diameter: 28 cm | Tinggi: 8.5 cm",
+                    "Material: Die-cast Aluminium + 6 Lapisan Granit",
+                    "Kompor: Gas, Induksi, Listrik, Keramik",
+                    "Gagang Bakelite motif kayu tahan panas"
+                ]
+            },
+            {
+                id: 2,
+                name: "Set Pisau Dapur Stainless Steel 6-in-1 + Blok Kayu",
+                category: "Dapur & Masak",
+                price: 165000,
+                originalPrice: 210000,
+                stock: 15,
+                rating: 4.8,
+                reviews: 215,
+                badge: "Promo",
+                image: "https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=700&q=80",
+                description: "Satu set lengkap pisau dapur tajam berbahan stainless steel anti karat dilengkapi blok penyimpanan kayu pinus alami yang estetik di meja dapur.",
+                specs: [
+                    "Isi: Chef Knife, Bread Knife, Utility, Paring, Gunting, Blok Kayu",
+                    "Material Bilah: High-Carbon Stainless Steel 3Cr13",
+                    "Desain ergonomis anti-slip saat digenggam"
+                ]
+            },
+            {
+                id: 3,
+                name: "Rak Penyimpanan Dapur Serbaguna 3 Susun Roda",
+                category: "Penyimpanan & Organisasi",
+                price: 145000,
+                originalPrice: 180000,
+                stock: 18,
+                rating: 4.9,
+                reviews: 410,
+                badge: "Terlaris",
+                image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=700&q=80",
+                description: "Troli rak susun kokoh dengan roda putar 360 derajat (dilengkapi pengunci). Cocok untuk bumbu dapur, buah, perlengkapan bayi, atau alat mandi.",
+                specs: [
+                    "Dimensi: 42 cm x 30 cm x 78 cm",
+                    "Material: Baja karbon powder-coating anti karat",
+                    "Kapasitas beban hingga 15 kg per tingkat"
+                ]
+            },
+            {
+                id: 4,
+                name: "Set Dispenser Sabun Cair Keramik Matte 350ml",
+                category: "Kamar Mandi",
+                price: 89000,
+                originalPrice: 115000,
+                stock: 25,
+                rating: 4.8,
+                reviews: 128,
+                badge: "Estetik",
+                image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80",
+                description: "Botol pompa sabun keramik dengan finishing matte warna earth-tone dan kepala pompa anti karat. Membuat wastafel dan kamar mandi tampil seperti hotel.",
+                specs: [
+                    "Kapasitas: 350 ml (2 botol: Hand Soap & Body Wash)",
+                    "Material: Keramik tebal + Pompa ABS electroplated",
+                    "Sudah termasuk tatakan bambu alami"
+                ]
+            },
+            {
+                id: 5,
+                name: "Termos Vakum Minimalis Stainless 1 Liter Gagang Kayu",
+                category: "Dapur & Masak",
+                price: 135000,
+                originalPrice: 169000,
+                stock: 12,
+                rating: 4.9,
+                reviews: 276,
+                badge: "Favorit",
+                image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=80",
+                description: "Teko termos vakum dinding ganda yang menjaga suhu air panas maupun dingin hingga 24 jam. Dilengkapi tombol tuang satu tangan yang anti bocor.",
+                specs: [
+                    "Kapasitas: 1000 ml (1 Liter)",
+                    "Inner Liner: Stainless Steel SUS 316 Food Grade",
+                    "Ketahanan Suhu: Panas 18-24 jam, Dingin 24 jam"
+                ]
+            },
+            {
+                id: 6,
+                name: "Set Toples & Kotak Makan Kedap Udara (Isi 5 Pcs)",
+                category: "Penyimpanan & Organisasi",
+                price: 112000,
+                originalPrice: 149000,
+                stock: 30,
+                rating: 4.7,
+                reviews: 189,
+                badge: "Hemat",
+                image: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=700&q=80",
+                description: "Wadah penyimpanan bahan makanan kering, biji-bijian, atau bekal kulkas dengan segel silikon kedap udara agar makanan tetap renyah dan segar lebih lama.",
+                specs: [
+                    "Isi 5 Ukuran: 460ml (2x), 700ml (2x), 1300ml (1x)",
+                    "Material: Plastik AS & PP BPA-Free bening seperti kaca",
+                    "Desain stackable (dapat ditumpuk rapi)"
+                ]
+            },
+            {
+                id: 7,
+                name: "Lampu Meja Kayu Nordic Kap Kain Linen Hangat",
+                category: "Ruang Tamu",
+                price: 159000,
+                originalPrice: 199000,
+                stock: 10,
+                rating: 4.9,
+                reviews: 154,
+                badge: "Baru",
+                image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80",
+                description: "Lampu meja nakas dan ruang tamu bergaya Japandi dengan dudukan kayu solid dan kap kain linen yang memancarkan cahaya warm-white menenangkan.",
+                specs: [
+                    "Tinggi: 32 cm | Diameter Kap: 18 cm",
+                    "Fitting: E27 (Sudah termasuk bohlam LED Warm White 5W)",
+                    "Panjang Kabel: 1.5 meter dengan saklar On/Off"
+                ]
+            },
+            {
+                id: 8,
+                name: "Keranjang Laundry Anyaman Rotan Sintetis + Tutup",
+                category: "Kamar Mandi",
+                price: 175000,
+                originalPrice: 220000,
+                stock: 14,
+                rating: 4.8,
+                reviews: 97,
+                badge: "Terlaris",
+                image: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=700&q=80",
+                description: "Keranjang pakaian kotor berkapasitas besar dari anyaman rotan sintetis tahan lembap. Dilengkapi kantong furing kain di dalam yang bisa dilepas-cuci.",
+                specs: [
+                    "Kapasitas: 60 Liter (Dimensi 40 x 30 x 55 cm)",
+                    "Material: Rotan sintetis anti jamur + Rangka besi ringan",
+                    "Dilengkapi handle samping dan penutup rapat"
+                ]
+            },
+            {
+                id: 9,
+                name: "Set Bantal Sofa Katun Tenun Bohemian (Isi 2 Pcs)",
+                category: "Ruang Tamu",
+                price: 118000,
+                originalPrice: 145000,
+                stock: 22,
+                rating: 4.8,
+                reviews: 112,
+                badge: "Promo",
+                image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=700&q=80",
+                description: "Bantal sofa empuk dengan sarung katun tenun tekstur hangat bernuansa terracotta dan krem. Mempercantik sudut ruang tamu seketika.",
+                specs: [
+                    "Ukuran: 45 cm x 45 cm (Sudah termasuk isi dakron silikon)",
+                    "Resleting tersembunyi (Invisible Zipper)",
+                    "Sarung dapat dilepas dan dicuci mesin"
+                ]
+            },
+            {
+                id: 10,
+                name: "Kotak Organizer Kabel & Remote Kayu Bamboo",
+                category: "Ruang Tamu",
+                price: 79000,
+                originalPrice: 98000,
+                stock: 35,
+                rating: 4.7,
+                reviews: 84,
+                badge: "Rapi",
+                image: "https://images.unsplash.com/photo-1591129841117-3adfd313e34f?auto=format&fit=crop&w=700&q=80",
+                description: "Sembunyikan kabel stopkontak yang berantakan di meja TV atau meja kerja menggunakan kotak organizer estetik berpenutup kayu bambu alami.",
+                specs: [
+                    "Dimensi: 31 cm x 13.5 cm x 13 cm",
+                    "Material: ABS Tahan Panas + Tutup Kayu Bambu",
+                    "Lubang ventilasi sirkulasi panas di bagian bawah"
+                ]
+            }
+        ];
+
+        // 2. STATE APLIKASI
+        let cart = JSON.parse(localStorage.getItem('griyahome_cart')) || [];
+        let activeCategory = 'Semua';
+        let searchQuery = '';
+        let sortBy = 'featured';
+
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        };
+
+        const escapeHtml = (str) => {
+            return String(str || '').replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[m]));
+        };
+
+        // 3. RENDER PRODUK KE GRID
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptySearchState');
+            const countText = document.getElementById('productCountText');
+
+            let filtered = productsData.filter(product => {
+                const matchCategory = activeCategory === 'Semua' || product.category === activeCategory;
+                const matchSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    product.description.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            if (sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            countText.textContent = `Menampilkan ${filtered.length} dari ${productsData.length} produk`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const discountPercent = product.originalPrice
+                    ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+                    : 0;
+
+                return `
+                <article class="group bg-white rounded-3xl border border-cream-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-terracotta-200 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-square bg-cream-100 overflow-hidden">
+                        <img
+                            src="${escapeHtml(product.image)}"
+                            alt="${escapeHtml(product.name)}"
+                            loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.src='https://placehold.co/600x600/f7f4ef/4b6450?text=Griyahome+Product'"
+                        >
+
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-stone-800 shadow-sm">
+                                ${escapeHtml(product.badge)}
+                            </span>
+                            ${discountPercent > 0 ? `
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-terracotta-600 text-white shadow-sm">
+                                    -${discountPercent}%
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <button
+                            onclick="openProductModal(${product.id})"
+                            class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-stone-900 text-stone-700 hover:text-white shadow-md flex items-center justify-center transition"
+                            title="Lihat Spesifikasi"
+                        >
+                            <i class="fa-regular fa-eye text-sm"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-stone-400 mb-1.5">
+                                <span class="font-medium text-sage-600">${escapeHtml(product.category)}</span>
+                                <span class="flex items-center gap-1 text-amber-500 font-semibold">
+                                    <i class="fa-solid fa-star"></i> ${product.rating} <span class="text-stone-400 font-normal">(${product.reviews})</span>
+                                </span>
+                            </div>
+
+                            <h3
+                                onclick="openProductModal(${product.id})"
+                                class="font-display font-bold text-base text-stone-900 group-hover:text-terracotta-600 transition line-clamp-2 cursor-pointer leading-snug"
+                            >
+                                ${escapeHtml(product.name)}
+                            </h3>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-cream-100">
+                            <div class="mb-3">
+                                ${product.originalPrice ? `<span class="text-xs text-stone-400 line-through block">${formatRupiah(product.originalPrice)}</span>` : ''}
+                                <span class="font-display font-extrabold text-lg text-stone-900">${formatRupiah(product.price)}</span>
+                            </div>
+
+                            <div class="grid grid-cols-5 gap-2">
+                                <button
+                                    onclick="openProductModal(${product.id})"
+                                    class="col-span-2 py-2.5 px-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-stone-700 font-semibold text-xs transition"
+                                >
+                                    Detail
+                                </button>
+                                <button
+                                    onclick="addToCart(${product.id})"
+                                    class="col-span-3 py-2.5 px-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95"
+                                >
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>Keranjang</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // 4. EVENT LISTENERS FILTER & PENCARIAN
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.category-btn').forEach(b => {
+                    b.classList.remove('bg-stone-900', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-stone-600', 'border', 'border-cream-200');
+                });
+
+                btn.classList.remove('bg-white', 'text-stone-600', 'border', 'border-cream-200');
+                btn.classList.add('bg-stone-900', 'text-white', 'shadow-sm');
+
+                activeCategory = btn.dataset.category;
+                renderProducts();
+            });
+        });
+
+        function selectCategoryFromFooter(cat) {
+            const targetBtn = Array.from(document.querySelectorAll('.category-btn')).find(b => b.dataset.category === cat);
+            if (targetBtn) targetBtn.click();
+        }
+
+        const searchDesktop = document.getElementById('searchInputDesktop');
+        const searchMobile = document.getElementById('searchInputMobile');
+        const clearDesktop = document.getElementById('clearSearchDesktop');
+        const clearMobile = document.getElementById('clearSearchMobile');
+
+        function handleSearchInput(value) {
+            searchQuery = value;
+            searchDesktop.value = value;
+            searchMobile.value = value;
+
+            clearDesktop.classList.toggle('hidden', !value);
+            clearMobile.classList.toggle('hidden', !value);
+
+            renderProducts();
+        }
+
+        searchDesktop.addEventListener('input', (e) => handleSearchInput(e.target.value));
+        searchMobile.addEventListener('input', (e) => handleSearchInput(e.target.value));
+        clearDesktop.addEventListener('click', () => handleSearchInput(''));
+        clearMobile.addEventListener('click', () => handleSearchInput(''));
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            sortBy = e.target.value;
+            renderProducts();
+        });
+
+        function resetFilters() {
+            handleSearchInput('');
+            const allBtn = document.querySelector('.category-btn[data-category="Semua"]');
+            if (allBtn) allBtn.click();
+        }
+
+        // 5. MODAL DETAIL PRODUK
+        function openProductModal(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modalCategory').textContent = product.category;
+            document.getElementById('modalBadge').textContent = product.badge;
+            document.getElementById('modalRating').textContent = `${product.rating} (${product.reviews} ulasan)`;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalPrice').textContent = formatRupiah(product.price);
+            document.getElementById('modalDesc').textContent = product.description;
+            document.getElementById('modalImage').src = product.image;
+
+            const specsList = document.getElementById('modalSpecs');
+            specsList.innerHTML = product.specs.map(spec => `
+                <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-sage-600 mt-0.5"></i>
+                    <span>${escapeHtml(spec)}</span>
+                </li>
+            `).join('');
+
+            const addBtn = document.getElementById('modalAddToCartBtn');
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeProductModal();
+            };
+
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('productModal').addEventListener('click', (e) => {
+            if (e.target.id === 'productModal') closeProductModal();
+        });
+
+        // 6. LOGIKA KERANJANG BELANJA
+        function saveCart() {
+            localStorage.setItem('griyahome_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            const maxStock = product.stock || 99;
+            if (existingItem) {
+                if (existingItem.qty >= maxStock) {
+                    showToast(`Stok maksimal "${product.name}" hanya ${maxStock} pcs`);
+                    return;
+                }
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            showToast(`"${product.name}" ditambahkan ke keranjang`);
+        }
+
+        function updateQuantity(productId, delta) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex === -1) return;
+
+            const product = productsData.find(p => p.id === productId);
+            const maxStock = product ? (product.stock || 99) : 99;
+            const nextQty = cart[itemIndex].qty + delta;
+
+            if (nextQty > maxStock) {
+                showToast(`Stok maksimal hanya ${maxStock} pcs`);
+                return;
+            }
+            if (nextQty <= 0) {
+                cart.splice(itemIndex, 1);
+            } else {
+                cart[itemIndex].qty = nextQty;
+            }
+            saveCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cartBadge').textContent = totalItems;
+            document.getElementById('drawerItemCount').textContent = `${totalItems} item`;
+
+            const emptyMsg = document.getElementById('emptyCartMessage');
+            const itemsContainer = document.getElementById('cartItemsContainer');
+            const formSection = document.getElementById('checkoutFormSection');
+            const cartFooter = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                itemsContainer.classList.add('hidden');
+                formSection.classList.add('hidden');
+                cartFooter.classList.add('hidden');
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            itemsContainer.classList.remove('hidden');
+            formSection.classList.remove('hidden');
+            cartFooter.classList.remove('hidden');
+
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="flex gap-3.5 p-3 rounded-2xl bg-cream-50 border border-cream-200">
+                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="w-16 h-16 rounded-xl object-cover bg-white shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs font-bold text-stone-900 line-clamp-2 leading-snug">${escapeHtml(item.name)}</h4>
+                        <p class="text-xs font-semibold text-terracotta-600 mt-1">${formatRupiah(item.price)}</p>
+
+                        <div class="flex items-center justify-between mt-2">
+                            <div class="inline-flex items-center bg-white border border-cream-200 rounded-lg">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-terracotta-600 font-bold">-</button>
+                                <span class="px-2.5 text-xs font-bold text-stone-800">${item.qty}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-terracotta-600 font-bold">+</button>
+                            </div>
+
+                            <button onclick="removeFromCart(${item.id})" class="text-xs text-stone-400 hover:text-red-600 p-1 transition" title="Hapus barang">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('cartSubtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('cartTotal').textContent = formatRupiah(subtotal);
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartDrawerOverlay');
+
+            document.getElementById('checkoutError').classList.add('hidden');
+            document.getElementById('orderSuccessBox').classList.add('hidden');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    drawer.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // 7. CHECKOUT WHATSAPP OTOMATIS
+        function processWhatsAppCheckout() {
+            const nameInput = document.getElementById('customerName').value.trim();
+            const addressInput = document.getElementById('customerAddress').value.trim();
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const errorBox = document.getElementById('checkoutError');
+            const successBox = document.getElementById('orderSuccessBox');
+
+            if (!nameInput || !addressInput) {
+                errorBox.classList.remove('hidden');
+                return;
+            }
+            errorBox.classList.add('hidden');
+
+            let itemsText = '';
+            let grandTotal = 0;
+
+            cart.forEach((item, index) => {
+                const lineTotal = item.price * item.qty;
+                grandTotal += lineTotal;
+                itemsText += `${index + 1}. *${item.name}*\n   Jumlah: ${item.qty} x ${formatRupiah(item.price)} = ${formatRupiah(lineTotal)}\n`;
+            });
+
+            const message =
+`Halo Admin *Griyahome Living*! Saya ingin memesan perlengkapan rumah tangga berikut:
+
+*DAFTAR PESANAN:*
+${itemsText}
+*Total Estimasi:* ${formatRupiah(grandTotal)}
+*(Belum termasuk ongkir jika di luar promo)*
+
+*DATA PEMESAN:*
+• Nama: ${nameInput}
+• Alamat: ${addressInput}
+• Pembayaran: ${paymentMethod}
+
+Mohon informasi ketersediaan stok & total akhir beserta ongkos kirimnya. Terima kasih!`;
+
+            successBox.classList.remove('hidden');
+
+            // TODO: Ganti dengan nomor WhatsApp asli toko Anda (format 628xxx)
+            const adminPhone = "6281234567890";
+            const waUrl = `https://wa.me/${adminPhone}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // 8. TOAST NOTIFICATION
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2500);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
